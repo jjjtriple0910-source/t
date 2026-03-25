@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>구구단 팡팡!</title>
+    <!-- Use a fun, childish Korean font -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Top bar: Score, Combo, Lives -->
+        <header id="game-header" class="hidden">
+            <div class="score-board">
+                <span class="star-icon">⭐</span> 점수: <span id="score" class="score-text">0</span>
+            </div>
+            <div class="combo-board" id="combo-board">
+                <span id="combo">0</span> 콤보! 🔥
+            </div>
+            <div class="lives-board" id="lives">
+                ❤️❤️❤️
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main id="game-screen" class="screen hidden">
+            <div class="question-container" id="question-container">
+                <div class="question-card" id="num1">?</div>
+                <div class="operator">×</div>
+                <div class="question-card" id="num2">?</div>
+                <div class="operator">=</div>
+            </div>
+            
+            <div class="answer-box-wrapper">
+                <div class="answer-box" id="answer-box">
+                    <span id="current-answer"></span><span class="cursor"></span>
+                </div>
+            </div>
+
+            <div class="keypad" id="keypad">
+                <button class="key num-key" data-val="1">1</button>
+                <button class="key num-key" data-val="2">2</button>
+                <button class="key num-key" data-val="3">3</button>
+                <button class="key num-key" data-val="4">4</button>
+                <button class="key num-key" data-val="5">5</button>
+                <button class="key num-key" data-val="6">6</button>
+                <button class="key num-key" data-val="7">7</button>
+                <button class="key num-key" data-val="8">8</button>
+                <button class="key num-key" data-val="9">9</button>
+                <button class="key action-key clear-key" id="btn-clear">지우기</button>
+                <button class="key num-key" data-val="0">0</button>
+                <button class="key action-key submit-key" id="btn-submit">확인</button>
+            </div>
+        </main>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <div class="title-container">
+                <h1 class="logo bounce">구구단<br><span class="highlight">팡팡!</span></h1>
+                <div class="mascot floating">🚀</div>
+            </div>
+            <p class="subtitle">신나는 구구단 게임을 시작해볼까?</p>
+            <button id="start-btn" class="btn-primary pulse">게임 시작!</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen hidden">
+            <div class="game-over-card slide-up">
+                <h1 class="logo">앗, 끝났어! 😢</h1>
+                <p class="final-score-text">내 최고 점수는?</p>
+                <div class="final-score-display"><span id="final-score">0</span>점</div>
+                <button id="restart-btn" class="btn-primary pulse">다시 도전하기!</button>
+            </div>
+        </div>
+        
+        <!-- Effects overlay -->
+        <div id="effects-container"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
